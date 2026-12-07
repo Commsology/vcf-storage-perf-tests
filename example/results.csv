@@ -1,0 +1,43 @@
+timestamp,storage_target,storage_type,datastore,policy,fio_profile,block_size,disk_size_gb,concurrency,vm_size,read_iops,read_bw_kbs,read_lat_ns,read_lat_p99_ns,write_iops,write_bw_kbs,write_lat_ns,write_lat_p99_ns,read_clat_mean_us,write_clat_mean_us
+2026-02-25T11:30:21Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,mixed-70-30.fio,4k,150,1,medium,15762,63050,1414686,5537792,6753,27013,1434186,2473984,1410.21,1428.96
+2026-02-21T07:27:54Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,mixed-70-30.fio,4k,50,1,medium,12555,50223,1824451,7241728,5387,21549,1685821,3096576,1820.58,1681.09
+2026-02-25T11:18:02Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,random-rw.fio,4k,150,1,medium,74210,296844,215357,978944,7368,29475,2170902,19529728,213.59,2143.54
+2026-02-21T07:28:58Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,random-rw.fio,4k,50,1,medium,39731,158927,402474,1794048,6433,25735,2486901,23986176,400.78,2456.72
+2026-02-25T11:53:24Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,sequential-rw.fio,1m,150,1,medium,847,867997,18884390,71827456,381,391066,41921275,95944704,18857.76,41844.26
+2026-02-21T07:28:58Z,raid1-ftt1-thick,vsan,vsanDatastore,Management Storage Policy - Regular,sequential-rw.fio,1m,50,1,medium,828,848639,19314395,76021760,373,382691,42839235,99090432,19285.65,42751.67
+2026-02-25T10:56:27Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,mixed-70-30.fio,4k,150,1,medium,16379,65517,1406852,6193152,7018,28073,1274205,2310144,1403.11,1269.81
+2026-02-21T07:17:00Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,mixed-70-30.fio,4k,50,1,medium,1194,4778,21823723,78118912,508,2035,11676956,20840448,21813.85,11662.99
+2026-02-25T10:50:39Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,random-rw.fio,4k,150,1,medium,73589,294358,217202,970752,7262,29053,2210711,19529728,215.45,2181.37
+2026-02-21T07:18:13Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,random-rw.fio,4k,50,1,medium,3705,14823,4319128,73924608,2593,10374,6169403,21626880,4315.99,6130.03
+2026-02-25T10:54:10Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,sequential-rw.fio,1m,150,1,medium,842,862909,18992872,76021760,379,389477,42091576,92798976,18966.48,41988.42
+2026-02-21T07:18:07Z,raid1-ftt1,vsan,vsanDatastore,Management Storage policy - Thin,sequential-rw.fio,1m,50,1,medium,763,782761,20941153,81264640,408,419141,39110813,93847552,20914.51,39029.42
+2026-02-25T11:14:30Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,mixed-70-30.fio,4k,150,1,medium,16469,65879,914146,3653632,7058,28236,2398609,5275648,910.39,2394.06
+2026-02-21T07:24:36Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,mixed-70-30.fio,4k,50,1,medium,5868,23475,2572831,29491200,2521,10087,6699185,40108032,2568.46,6693.64
+2026-02-25T11:08:57Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,random-rw.fio,4k,150,1,medium,65439,261759,244242,1187840,6051,24206,2643514,22675456,242.48,2612.76
+2026-02-21T07:25:30Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,random-rw.fio,4k,50,1,medium,12238,48954,1307601,29753344,3038,12155,5265253,72876032,1305.61,5200.69
+2026-02-25T11:12:26Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,sequential-rw.fio,1m,150,1,medium,1193,1222278,13407055,252706816,535,549156,29853233,108527616,13384.55,29790.63
+2026-02-21T07:25:33Z,raid5-ftt1-alt,vsan,vsanDatastore,vSAN Default Storage Policy,sequential-rw.fio,1m,50,1,medium,1142,1170098,14053406,246415360,549,563460,29092444,110624768,14030.28,29016.09
+2026-02-25T11:05:32Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,mixed-70-30.fio,4k,150,1,medium,16134,64538,939402,3555328,6915,27664,2432962,5210112,934.68,2427.21
+2026-02-21T07:20:33Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,mixed-70-30.fio,4k,50,1,medium,2466,9868,6278910,36962304,1060,4242,15567169,46399488,6272.47,15558.8
+2026-02-25T10:59:53Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,random-rw.fio,4k,150,1,medium,62864,251459,254275,1630208,6497,25990,2462057,25034752,252.52,2426.4
+2026-02-21T07:21:59Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,random-rw.fio,4k,50,1,medium,10601,42407,1509292,35913728,4022,16090,3977369,65273856,1507.2,3926.94
+2026-02-25T11:03:11Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,sequential-rw.fio,1m,150,1,medium,1087,1114222,14706913,261095424,599,614608,26673395,102236160,14684.1,26592.11
+2026-02-21T07:21:36Z,raid5-ftt1,vsan,vsanDatastore,vSAN ESA Default Policy - RAID5,sequential-rw.fio,1m,50,1,medium,1419,1453965,11273524,42205184,597,612844,26847155,105381888,11250.86,26784.4
+2026-02-25T11:48:11Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,mixed-70-30.fio,4k,150,1,medium,5720,22885,3891603,11337728,2461,9844,3955236,11468800,3887.64,3950.26
+2026-02-21T07:35:34Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,mixed-70-30.fio,4k,50,1,medium,1977,7910,11336320,22413312,847,3392,11300543,22413312,11331.35,11294.04
+2026-02-25T11:42:46Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,random-rw.fio,4k,150,1,medium,8183,32736,1954999,11337728,6562,26251,2437868,25559040,1953.18,2416.48
+2026-02-21T07:36:49Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,random-rw.fio,4k,50,1,medium,3027,12113,5283915,21889024,3273,13094,4887658,40632320,5281.18,4857.4
+2026-02-25T11:46:00Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,sequential-rw.fio,1m,150,1,medium,497,510218,32127805,72876032,500,512733,31970211,73924608,32087.91,31878.63
+2026-02-21T07:36:51Z,workload-share-3hq5c,nfs,workload_share_3HQ5c,,sequential-rw.fio,1m,50,1,medium,148,152974,107328602,270532608,279,286875,57156740,145752064,107264.83,57034.98
+2026-02-25T11:56:41Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,mixed-70-30.fio,4k,150,1,medium,7669,30679,2896420,11206656,3294,13179,2969002,11337728,2892.58,2964.2
+2026-02-21T07:39:04Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,mixed-70-30.fio,4k,50,1,medium,4069,16280,5608618,20316160,1751,7006,5237334,20054016,5604.86,5232.59
+2026-02-25T11:56:42Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,random-rw.fio,4k,150,1,medium,18039,72159,886687,11075584,7629,30521,2096821,19267584,885.02,2077.95
+2026-02-21T07:40:18Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,random-rw.fio,4k,50,1,medium,6124,24498,2612649,19791872,7688,30757,2080834,28704768,2610.52,2059.47
+2026-02-25T11:59:56Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,sequential-rw.fio,1m,150,1,medium,991,1015522,16136666,41156608,1071,1097301,14933742,45875200,16117.24,14874.01
+2026-02-21T07:40:12Z,workload-share-j7hfh,nfs,workload_share_J7hfh,,sequential-rw.fio,1m,50,1,medium,537,551195,29734549,91750400,714,732110,22387280,66846720,29702.85,22333.43
+2026-02-25T11:39:34Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,mixed-70-30.fio,4k,150,1,medium,2857,11430,7821407,11468800,1229,4918,7850263,11468800,7817.23,7845.85
+2026-02-21T07:31:58Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,mixed-70-30.fio,4k,50,1,medium,1111,4448,20169634,51642368,473,1894,20210361,60030976,20163.82,20200.21
+2026-02-25T11:33:54Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,random-rw.fio,4k,150,1,medium,4087,16350,3914455,11206656,3584,14338,4463815,30539776,3911.94,4439.08
+2026-02-21T07:33:08Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,random-rw.fio,4k,50,1,medium,1670,6685,9574593,69730304,2462,9853,6495451,30539776,9571.44,6464.45
+2026-02-25T11:37:20Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,sequential-rw.fio,1m,150,1,medium,250,256949,63829656,137363456,250,257473,63695784,133693440,63779.4,63614.79
+2026-02-21T07:32:57Z,workload-share-x1ydq,nfs,workload_share_x1Ydq,,sequential-rw.fio,1m,50,1,medium,48,50144,327679594,1182793728,109,112737,145711543,379584512,327435.32,145537.22

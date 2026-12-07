@@ -1,0 +1,143 @@
+#cloud-config
+# fio-runner.yaml — Cloud-init template for VCF storage performance testing
+# Datasource: NoCloud (seed ISO attached as CDROM)
+# Placeholders are substituted by render_cloud_init at runtime.
+
+# Disable package management — VMs are on isolated network without internet.
+# Required packages (fio, jq, etc.) are pre-installed in the template image.
+package_update: false
+package_upgrade: false
+
+users:
+  - name: fedora
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ${SSH_PUB_KEY}
+
+# Format the test data disk (/dev/sdb — SCSI controller in VMware)
+fs_setup:
+  - label: testdata
+    filesystem: xfs
+    device: /dev/sdb
+    partition: none
+    overwrite: true
+
+mounts:
+  - [/dev/sdb, "${FIO_TEST_DIR}", xfs, "defaults,noatime,nodiscard", "0", "2"]
+
+write_files:
+  # fio job file
+  - path: /etc/fio/job.fio
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${FIO_JOB_CONTENT}
+
+  # fio runner script
+  - path: /usr/local/bin/run-fio-test.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+
+      TEST_DIR="${FIO_TEST_DIR}"
+      OUTPUT_FILE="${FIO_TEST_DIR}/fio-output.json"
+      JOB_FILE="/etc/fio/job.fio"
+
+      echo "=== Starting fio performance test ==="
+      echo "Date: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+      echo "Hostname: $(hostname)"
+      echo "Job file: ${JOB_FILE}"
+      echo ""
+
+      # Wait for the test directory to be mounted
+      for i in $(seq 1 60); do
+          if mountpoint -q "${TEST_DIR}" 2>/dev/null; then
+              break
+          fi
+          echo "Waiting for ${TEST_DIR} to be mounted... (${i}/60)"
+          sleep 5
+      done
+
+      if ! mountpoint -q "${TEST_DIR}" 2>/dev/null; then
+          echo "ERROR: ${TEST_DIR} is not mounted after 5 minutes"
+          exit 1
+      fi
+
+      echo "Test directory mounted: $(df -h ${TEST_DIR} | tail -1)"
+      echo ""
+
+      # Prefill — allocate every block of the test file up-front so the
+      # measurement phase does not pay first-write allocation cost on
+      # thin-provisioned vSAN ESA or NFS VMDKs. Gated on the job profile
+      # using filename=fio-testfile so multi-file profiles are unaffected.
+      if grep -q '^filename=fio-testfile' "${JOB_FILE}"; then
+          echo "Prefilling ${TEST_DIR}/fio-testfile (${FIO_TEST_FILE_SIZE})..."
+          fio --name=prefill \
+              --filename="${TEST_DIR}/fio-testfile" \
+              --rw=write --bs=4M --size=${FIO_TEST_FILE_SIZE} \
+              --direct=1 --ioengine=libaio --iodepth=8 --numjobs=1 \
+              --output-format=normal 2>&1 | tail -5
+          echo "Prefill complete."
+          echo ""
+      fi
+
+      # Sync barrier — all VMs in a parallel batch wait until a shared
+      # wall-clock epoch before starting fio. Eliminates the first-mover
+      # penalty (one VM running alone for 30s+ before peers join).
+      # FIO_START_EPOCH=0 disables the barrier (single-VM runs).
+      FIO_START_EPOCH=${FIO_START_EPOCH}
+      if (( FIO_START_EPOCH > 0 )); then
+          now=$(date +%s)
+          wait_secs=$(( FIO_START_EPOCH - now ))
+          if (( wait_secs > 0 )); then
+              echo "Sync barrier: sleeping ${wait_secs}s until fio start epoch ${FIO_START_EPOCH}..."
+              sleep "${wait_secs}"
+          else
+              echo "Sync barrier: epoch ${FIO_START_EPOCH} already passed (${wait_secs}s ago) — starting immediately."
+          fi
+      fi
+
+      # Run fio
+      echo "Running fio..."
+      fio "${JOB_FILE}" --output-format=json --output="${OUTPUT_FILE}"
+      FIO_RC=$?
+
+      echo ""
+      echo "fio exit code: ${FIO_RC}"
+      echo "Output: ${OUTPUT_FILE}"
+
+      if [[ -f "${OUTPUT_FILE}" ]]; then
+          echo "Output size: $(stat -c %s "${OUTPUT_FILE}" 2>/dev/null || stat -f %z "${OUTPUT_FILE}") bytes"
+      fi
+
+      echo ""
+      echo "=== fio test completed ==="
+      exit ${FIO_RC}
+
+  # Systemd oneshot service
+  - path: /etc/systemd/system/perf-test.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Storage Performance Test (fio)
+      After=local-fs.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/local/bin/run-fio-test.sh
+      StandardOutput=journal+console
+      StandardError=journal+console
+      TimeoutStartSec=3600
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable perf-test.service
+  - systemctl start --no-block perf-test.service
