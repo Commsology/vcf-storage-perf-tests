@@ -121,7 +121,7 @@ The status of each connection is `attached`.
 
 ## Step 9: Delete the link
 
-Delete in reverse order of creation. Start with the BGP neighbors, then the GRE tunnels, in NSX Manager or with an HTTP `DELETE` on the paths that page 3 used to create them (`${T0_LS_PATH}/bgp/neighbors/<name>` and `${T0_LS_PATH}/tunnels/<name>`). Then delete the Transit Gateway connections. Deletion takes about 2 minutes to finish. Creating a connection with the same name before it ends returns `A connection with the same name already exists`, so poll until the connections are gone.
+Delete in reverse order of creation. Start with the BGP neighbors, then the GRE tunnels, in NSX Manager or with an HTTP `DELETE` on the paths that page 3 used to create them (`${T0_LS_PATH}/bgp/neighbors/<name>` and `${T0_LS_PATH}/tunnels/<name>`). Then delete the Transit Gateway connections. Deletion takes about 2 minutes to finish. Creating a connection with the same name before it ends returns `A connection with the same name already exists`, so poll until the connections are gone. The commands use the `CONN_IDS` list from Step 4 of page 2; in a new shell, set it again with that command first.
 
 ```bash
 for conn_id in "${CONN_IDS[@]}"; do

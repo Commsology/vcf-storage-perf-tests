@@ -31,6 +31,8 @@ By the end of this tutorial you will have:
 
 - The IBM Cloud CLI with the `tg` and `is` plug-ins: `ibmcloud plugin install tg is`.
 - `curl` and `jq` on your workstation.
+- A bash shell for every page of this series. The helpers and loops do not work in zsh, the default shell on macOS.
+- For the optional DNS step on page 4, the DNS Services CLI plug-in.
 - A VCF instance on IBM Cloud Classic, and network access to its NSX Manager through a VPN or a direct network.
 - A Transit Gateway. List yours with `ibmcloud tg gateways`.
 

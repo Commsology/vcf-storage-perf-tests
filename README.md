@@ -15,6 +15,8 @@ It is not an IBM product. It is not supported by IBM or by VMware. It is the wor
 
 ## Status
 
+This is finished lab work, checked on 28 December 2026. The example reports are from February and May 2026, and the vSAN environment they came from has since been removed.
+
 - The scripts have been run on one VCF instance on IBM Cloud Classic that has four ESXi hosts, vSAN ESA and three NFS Endurance shares. The example reports in `example/` come from those runs.
 - They have no release, no version number and no tests of their own. Read a script before you run it: it creates and deletes virtual machines and NSX-T objects in your instance.
 - There is no support and no service level.
@@ -22,7 +24,7 @@ It is not an IBM product. It is not supported by IBM or by VMware. It is the wor
 ## Requirements
 
 - A VCF instance with vCenter and NSX-T Manager, and an account that can create virtual machines, folders and NSX-T segments.
-- A workstation with `bash`, `govc`, `jq`, `curl` and `ssh`.
+- A macOS workstation (the scripts use `hdiutil`) with bash 4.4 or later, `govc`, `jq`, `curl`, `qemu-img`, `python3` and `ssh`. The `openpyxl` Python module is needed only for the XLSX report.
 - Optional: an IBM Cloud API key, so that the scripts can detect the IOPS tier of each NFS Endurance share.
 
 ## Build
@@ -37,7 +39,7 @@ cd vcf-storage-perf-tests
 cp .env.example .env
 ```
 
-`.env.example` is a hidden file; use `ls -a` to see it. Edit `.env` and set at least `GOVC_URL`, `GOVC_USERNAME`, `GOVC_PASSWORD` and `NSX_MANAGER_URL`. Never commit `.env`.
+`.env.example` is a hidden file; use `ls -a` to see it. Edit `.env` and set the vCenter settings, all nine NSX-T settings that start with `NSX_` in the required section, and `NSX_SNAT_IP` if the test subnet has no outbound internet access. Write `NSX_MANAGER_URL` with `https://`. Never commit `.env`.
 
 Run a quick smoke test, then read the report in `results/latest/`:
 
@@ -45,7 +47,7 @@ Run a quick smoke test, then read the report in `results/latest/`:
 ./run-all.sh --quick
 ```
 
-`./run-all.sh --rank` runs the workloads that feed the weighted ranking, and `./run-all.sh --scale-test --pool <policy>` finds how many virtual machines one pool carries before latency breaks the limit. `./07-cleanup.sh` removes the test virtual machines. `./run-all.sh --help` lists every option.
+`./run-all.sh --rank` runs the workloads that feed the weighted ranking, and `./run-all.sh --scale-test --pool <policy>` finds how many virtual machines one pool carries before latency breaks the limit. `./07-cleanup.sh` removes the test virtual machines. **`./07-cleanup.sh --all` and `./run-all.sh --cleanup-all` destroy every virtual machine in the `GOVC_FOLDER` folder**, not only the test machines. `./run-all.sh --help` lists every option.
 
 ## Documentation
 

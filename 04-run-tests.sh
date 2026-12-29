@@ -32,9 +32,9 @@ Options:
   --overview        Overview mode: reduced matrix (3 profiles, 2 BS, 60s)
   --rank            Rank mode: 3 targeted workloads per target, weighted composite scoring
   --scale-test      Capacity test: ramp VM count until write-p99 SLA breaches (requires --pool)
-  --rate-iops N     Per-VM IOPS cap for --scale-test (default: ${SCALE_RATE_IOPS:-500})
-  --latency-sla MS  Aggregate write-p99 SLA in ms for --scale-test (default: ${SCALE_LATENCY_SLA_MS:-5})
-  --parallel N      Number of parallel VMs (default: 3, max: 6)
+  --rate-iops N     Per-VM IOPS cap for --scale-test (default: 500)
+  --latency-sla MS  Aggregate write-p99 SLA in ms for --scale-test (default: 5)
+  --parallel N      Number of parallel VMs (default: DEFAULT_PARALLEL=1, limit: MAX_PARALLEL=1)
   --pool PATTERN    Only test storage targets matching PATTERN
   --filter PATTERN  Only run fio profiles matching PATTERN
   --exclude PATTERN Skip tests matching PATTERN

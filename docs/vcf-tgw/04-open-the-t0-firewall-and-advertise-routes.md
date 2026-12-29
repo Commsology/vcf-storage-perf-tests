@@ -155,4 +155,4 @@ The first lookup of a name in the zone can return `NXDOMAIN` for about 10 second
 
 ## Next steps
 
-To undo this page, delete the `Allow_Private` policy, the VPN server route and the forwarding rule, as described in [Verify BGP sessions and fix a stuck connection](05-verify-bgp-and-fix-a-stuck-connection.md). Continue with that page to check the sessions.
+To undo this page, delete the `Allow_Private` policy, the VPN server route and the forwarding rule. Continue with [Verify BGP sessions and fix a stuck connection](05-verify-bgp-and-fix-a-stuck-connection.md) to check the sessions.
