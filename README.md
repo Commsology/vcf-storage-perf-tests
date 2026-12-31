@@ -39,7 +39,7 @@ cd vcf-storage-perf-tests
 cp .env.example .env
 ```
 
-`.env.example` is a hidden file; use `ls -a` to see it. Edit `.env` and set the vCenter settings, all nine NSX-T settings that start with `NSX_` in the required section, and `NSX_SNAT_IP` if the test subnet has no outbound internet access. Write `NSX_MANAGER_URL` with `https://`. Never commit `.env`.
+`.env.example` is a hidden file; use `ls -a` to see it. Edit `.env` and set the vCenter settings, all nine NSX-T settings that start with `NSX_` in the required section, and `NSX_SNAT_IP` if the test subnet has no outbound internet access. You can write `NSX_MANAGER_URL` with or without `https://`. Never commit `.env`.
 
 Run a quick smoke test, then read the report in `results/latest/`:
 

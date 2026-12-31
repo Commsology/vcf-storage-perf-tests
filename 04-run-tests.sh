@@ -956,7 +956,6 @@ main() {
 
         ensure_ssh_key
         mkdir -p "${RESULTS_DIR}"
-        trap cleanup_on_interrupt INT TERM
 
         if ${DRY_RUN}; then
             log_info ""
@@ -973,6 +972,7 @@ main() {
             return 0
         fi
 
+        trap cleanup_on_interrupt INT TERM
         scale_test_pool "${scale_pool}"
         return 0
     fi

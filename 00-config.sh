@@ -22,10 +22,6 @@ export GOVC_FOLDER="${GOVC_FOLDER:-perf-test}"
 # NSX-T Configuration
 # ============================================================================
 export NSX_MANAGER_URL="${NSX_MANAGER_URL:-}"
-# Ensure https:// prefix
-if [[ -n "${NSX_MANAGER_URL}" && "${NSX_MANAGER_URL}" != https://* ]]; then
-    NSX_MANAGER_URL="https://${NSX_MANAGER_URL}"
-fi
 export NSX_USERNAME="${NSX_USERNAME:-}"
 export NSX_PASSWORD="${NSX_PASSWORD:-}"
 export NSX_T0_GATEWAY="${NSX_T0_GATEWAY:-}"
@@ -233,6 +229,11 @@ LIB_DIR="${SCRIPT_DIR}/lib"
 if [[ -f "${SCRIPT_DIR}/.env" ]]; then
     # shellcheck disable=SC1091
     source "${SCRIPT_DIR}/.env"
+fi
+
+# Ensure https:// prefix on the NSX Manager URL, wherever it was set
+if [[ -n "${NSX_MANAGER_URL}" && "${NSX_MANAGER_URL}" != https://* ]]; then
+    NSX_MANAGER_URL="https://${NSX_MANAGER_URL}"
 fi
 
 # ============================================================================

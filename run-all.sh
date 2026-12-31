@@ -51,7 +51,7 @@ Test Options (passed through to 04-run-tests.sh):
   --filter PATTERN    Profile filter
   --exclude PATTERN   Exclude pattern
   --resume            Resume from checkpoint
-  --dry-run           Dry run
+  --dry-run           Preview the test matrix; skips NSX setup and template import
 
 Examples:
   ./run-all.sh --quick                          # Quick smoke test
@@ -196,6 +196,18 @@ main() {
 
     local step=0
 
+    local is_dry_run=false
+    for arg in "${PASSTHROUGH_ARGS[@]}"; do
+        [[ "${arg}" == "--dry-run" ]] && is_dry_run=true
+    done
+
+    # NSX setup and template import create objects, so a dry run skips them.
+    # Storage discovery only reads from vCenter and the preview needs its output.
+    if ${is_dry_run}; then
+        SKIP_NSX=true
+        SKIP_SETUP=true
+    fi
+
     # Step 1: NSX Network Setup
     if ! ${SKIP_NSX}; then
         step=$(( step + 1 ))
@@ -206,7 +218,7 @@ main() {
         # Re-source config to pick up GOVC_NETWORK from .nsx-state
         source "${SCRIPT_DIR}/00-config.sh"
     else
-        log_info "Skipping NSX setup (--skip-nsx)"
+        log_info "Skipping NSX setup"
     fi
 
     # Step 2: Setup Template
@@ -217,7 +229,7 @@ main() {
             exit 1
         }
     else
-        log_info "Skipping template setup (--skip-setup)"
+        log_info "Skipping template setup"
     fi
 
     # Step 3: Discover Storage
@@ -240,12 +252,6 @@ main() {
         log_warn "Some tests failed (exit code: ${test_rc})"
         # Continue to collection/reporting even if some tests failed
     fi
-
-    # Check if this was a dry run
-    local is_dry_run=false
-    for arg in "${PASSTHROUGH_ARGS[@]}"; do
-        [[ "${arg}" == "--dry-run" ]] && is_dry_run=true
-    done
 
     if ${is_dry_run}; then
         log_info "Dry run complete — skipping collection, reporting, and cleanup"

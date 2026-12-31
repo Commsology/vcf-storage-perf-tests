@@ -42,13 +42,11 @@ tr:hover{background:#e8edf2}
 </div>
 <div class="container">
 
-<!-- Test Environment -->
 <div class="card" id="envSection" style="display:none">
     <h2 style="font-size:1.2em;color:#16213e;margin-bottom:12px">Test Environment</h2>
     <div id="envContent"></div>
 </div>
 
-<!-- Filter Bar -->
 <div class="filter-bar" id="filterBar">
     <div class="filter-group"><label>Storage Target</label><select id="f_target"><option value="">All</option></select></div>
     <div class="filter-group"><label>Storage Type</label><select id="f_type"><option value="">All</option></select></div>
@@ -58,10 +56,8 @@ tr:hover{background:#e8edf2}
     <div class="filter-group"><label>Concurrency</label><select id="f_conc"><option value="">All</option></select></div>
 </div>
 
-<!-- Summary Cards -->
 <div class="summary-cards" id="summaryCards"></div>
 
-<!-- Chart Grid -->
 <div class="chart-grid">
     <div class="card"><h3>Read/Write IOPS by Storage Target</h3><canvas id="iopsChart"></canvas></div>
     <div class="card"><h3>Throughput (MiB/s) by Storage Target</h3><canvas id="bwChart"></canvas></div>
@@ -69,7 +65,6 @@ tr:hover{background:#e8edf2}
     <div class="card"><h3>p99 Latency (ms) by Storage Target</h3><canvas id="p99LatChart"></canvas></div>
 </div>
 
-<!-- Data Table -->
 <div class="data-table-wrap">
     <h3>Raw Results (<span id="rowCount">0</span> rows)</h3>
     <table id="dataTable">
